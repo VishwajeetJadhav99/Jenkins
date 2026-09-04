@@ -4,12 +4,14 @@ pipeline {
         stage("Pull") {
             steps{
                 sh 'echo "this is a pull stage"'
-                git branch: 'master', url: 'https://github.com/AnupDudhe/studentapp-ui.git'
+                git branch: 'main', url: 'https://github.com/VishwajeetJadhav99/studentui.git'
             }
         }
         stage('Build') {
             steps {
                sh '''mvn clean package
+               mv /home/ubuntu/workspace/webserver/target/studentapp-2.2-SNAPSHOT.war  /home/ubuntu/workspace/webserver/target/student.war
+               aws s3 cp /home/ubuntu/workspace/webserver/target/student.war s3://webappui9
                echo "we are in build stage"'''
             }
         }
